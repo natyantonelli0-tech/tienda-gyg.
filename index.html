@@ -7,121 +7,77 @@
   <title>Grand Theft Chaos I</title>
   <style>
     :root {
-      --fondo: #141417;
-      --texto: #eee9e4;
-      --suave: #b6afb0;
-      --rosa: #ee7b9e;
-      --linea: #3a3238;
+      --fondo: #141217;
+      --texto: #f1eae7;
+      --suave: #c9bfc5;
+      --rosa: #f588aa;
+      --linea: #41343e;
       font-family: "Segoe UI", system-ui, sans-serif;
     }
-
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
     body { margin: 0; background: var(--fondo); color: var(--texto); }
     a { color: inherit; }
-    a:focus-visible, button:focus-visible {
-      outline: 2px solid var(--rosa);
-      outline-offset: 6px;
-    }
-
-    .ancho { width: min(1100px, calc(100% - 48px)); margin-inline: auto; }
-
+    a:focus-visible { outline: 2px solid var(--rosa); outline-offset: 6px; }
+    .ancho { width: min(1050px, calc(100% - 40px)); margin-inline: auto; }
     .portada {
-      position: relative;
       min-height: 100svh;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      padding-block: 28px 36px;
-      background:
-        linear-gradient(0deg, #141417 0%, #14141700 39%),
-        radial-gradient(ellipse at 84% 30%, #55323a 0%, #251d25 43%, #141417 77%);
+      padding-block: 26px 36px;
+      background: linear-gradient(0deg, #141217, transparent 50%),
+                  radial-gradient(ellipse at 82% 26%, #55303d, #141217 72%);
     }
-
-    nav {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 20px;
-    }
-
-    .marca { font-weight: 900; letter-spacing: -.04em; }
-    .marca span, h1 span { color: var(--rosa); }
-    nav a { color: var(--suave); text-decoration: none; font-size: .9rem; }
+    nav { display: flex; justify-content: space-between; align-items: center; gap: 20px; }
+    nav a, .bajar { text-decoration: none; color: var(--suave); }
     nav a:hover, .bajar:hover { color: var(--rosa); }
-
-    .titulo { padding-block: 65px; }
-    .lugar {
-      margin: 0 0 20px;
-      color: var(--rosa);
-      font-size: .8rem;
-      font-weight: 700;
-      letter-spacing: .16em;
-      text-transform: uppercase;
-    }
-
+    .marca { font-weight: 900; }
+    .marca span, h1 span { color: var(--rosa); }
+    .titulo { padding-block: 60px; }
+    .lugar { color: var(--rosa); text-transform: uppercase; letter-spacing: .14em; }
     h1 {
       margin: 0;
-      font-size: clamp(2.6rem, 10vw, 8.5rem);
-      font-weight: 900;
-      line-height: .86;
-      letter-spacing: -.075em;
+      font-size: clamp(2.5rem, 10vw, 8rem);
+      line-height: .88;
+      letter-spacing: -.07em;
       text-transform: uppercase;
     }
-
-    .bajar {
-      display: inline-flex;
-      width: fit-content;
-      gap: 12px;
-      align-items: center;
-      text-decoration: none;
-      color: var(--suave);
-    }
-
-    .bloque { padding-block: clamp(55px, 10vw, 115px); border-top: 1px solid var(--linea); }
-    h2 { margin: 0 0 24px; font-size: clamp(2rem, 5vw, 4rem); letter-spacing: -.055em; }
-    .intro { max-width: 58ch; margin: 0; color: var(--suave); font-size: clamp(1.05rem, 2vw, 1.25rem); line-height: 1.7; }
-
-    .barrios { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; margin-top: 52px; }
-    .barrios article { padding-top: 18px; border-top: 1px solid var(--linea); }
-    .barrios h3 { margin: 0 0 10px; }
-    .barrios p { margin: 0; color: var(--suave); line-height: 1.6; }
-
-    button {
-      display: inline-flex;
-      gap: 12px;
-      align-items: center;
-      margin-top: 26px;
-      padding: 15px 22px;
-      border: 0;
-      border-radius: 6px;
+    section { padding-block: clamp(54px, 9vw, 100px); border-top: 1px solid var(--linea); }
+    h2 { margin: 0 0 18px; font-size: clamp(2rem, 5vw, 3.8rem); letter-spacing: -.05em; }
+    p { line-height: 1.65; }
+    .texto { max-width: 62ch; color: var(--suave); }
+    .barrios { display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px; margin-top: 38px; }
+    article { border-top: 1px solid var(--linea); }
+    article p { color: var(--suave); }
+    .descargar {
+      display: inline-block;
+      margin-top: 14px;
+      padding: 14px 22px;
+      border-radius: 7px;
       background: var(--rosa);
-      color: #201017;
-      font: inherit;
+      color: #25121c;
       font-weight: 800;
-      cursor: pointer;
-      transition: background-color .18s ease, transform .18s ease;
+      text-decoration: none;
+      transition: background .18s ease, transform .18s ease;
     }
+    .descargar:hover { background: #ffb1c8; transform: translateY(-3px); }
+    .descargar:active { transform: translateY(1px); }
 
-    button:hover { background: #ffa5be; transform: translateY(-2px); }
-    button:active { transform: translateY(1px); }
-    #estado { min-height: 1.5em; margin: 14px 0 0; color: var(--suave); }
-
-    @media (max-width: 650px) {
-      .barrios { grid-template-columns: 1fr; gap: 22px; }
+    @media (max-width: 640px) {
+      .barrios { grid-template-columns: 1fr; gap: 12px; }
     }
-
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
-      button { transition: none; }
-      button:hover, button:active { transform: none; }
+      .descargar { transition: none; }
+      .descargar:hover, .descargar:active { transform: none; }
     }
   </style>
 </head>
 <body>
   <header class="portada">
     <nav class="ancho" aria-label="Navegación principal">
-      <div class="marca">GTC <span>I</span></div>
+      <strong class="marca">GTC <span>I</span></strong>
       <a href="#beta">Beta para Windows</a>
     </nav>
 
@@ -136,55 +92,37 @@
   </header>
 
   <main class="ancho">
-    <section id="juego" class="bloque" aria-labelledby="titulo-juego">
+    <section id="juego">
       <h2>Una vuelta por Port Sterling</h2>
-      <p class="intro">
-        GTC I es un juego de mundo abierto en tercera persona. Podés salir a pie por el
-        Pasaje del Mercado, agarrar un auto y manejar hasta el puerto. Marcá un destino
-        en el mapa y seguí la ruta en el minimapa circular.
+      <p class="texto">
+        GTC I es un juego de mundo abierto en tercera persona. Recorré la ciudad
+        a pie o en auto. Si querés ir al puerto, marcá un destino en el mapa y
+        seguí la ruta en el minimapa.
       </p>
 
       <div class="barrios">
         <article>
           <h3>Pasaje del Mercado</h3>
-          <p>Locales de barrio, puestos callejeros y banderines sobre la avenida.</p>
+          <p>Puestos callejeros, locales de barrio y banderines sobre la avenida.</p>
         </article>
         <article>
           <h3>Puerto</h3>
-          <p>Avenidas anchas junto al agua, edificios de vidrio y muelles.</p>
+          <p>Avenidas junto al agua, edificios de vidrio y muelles.</p>
         </article>
         <article>
           <h3>Las villas</h3>
-          <p>Calles más angostas, casas bajas y patios que cambian de una cuadra a otra.</p>
+          <p>Calles angostas, casas bajas y patios distintos en cada cuadra.</p>
         </article>
       </div>
     </section>
 
-    <section id="beta" class="bloque" aria-labelledby="titulo-beta">
+    <section id="beta">
       <h2>Beta para Windows</h2>
-      <p class="intro">Versión de prueba de Port Sterling. Podés recorrer la ciudad y probar la conducción.</p>
-      <button id="descargar" type="button">
+      <p class="texto">Descargá la aplicación e ingresá tu código de acceso.</p>
+      <a class="descargar" href="./GTC-I-Acceso-Beta.exe" download>
         <span aria-hidden="true">↓</span> Descargar GUI
-      </button>
-      <p id="estado" role="status"></p>
+      </a>
     </section>
   </main>
-
-  <script>
-    const boton = document.getElementById('descargar');
-    const estado = document.getElementById('estado');
-
-    boton.addEventListener('click', () => {
-      estado.textContent = 'La descarga todavía no está habilitada.';
-
-      if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-        estado.getAnimations().forEach(animacion => animacion.cancel());
-        estado.animate(
-          [{ opacity: 0, transform: 'translateY(4px)' }, { opacity: 1, transform: 'translateY(0)' }],
-          { duration: 200, easing: 'ease-out' }
-        );
-      }
-    });
-  </script>
 </body>
 </html>
