@@ -126,3 +126,37 @@
   </main>
 </body>
 </html>
+<details class="ayuda-windows">
+  <summary>¿Windows bloqueó la GUI?</summary>
+  <p>
+    La GUI de la beta todavía no tiene firma digital. Si Windows muestra
+    «Control inteligente de aplicaciones bloqueó esta aplicación»,
+    el archivo se descargó, pero Windows impidió que se ejecutara.
+  </p>
+  <p>
+    Consultá el aviso en <strong>Seguridad de Windows → Control de
+    aplicaciones y navegador → Control inteligente de aplicaciones</strong>.
+    Si aparece ese bloqueo, esperá la versión firmada y mantené activada
+    la protección.
+  </p>
+  <a href="https://support.microsoft.com/en-us/windows/security/threat-malware-protection/smart-app-control-frequently-asked-questions"
+     target="_blank" rel="noopener noreferrer">
+    Ver la explicación de Microsoft
+  </a>
+</details>
+
+<style>
+  .ayuda-windows {
+    max-width: 58ch;
+    margin-top: 24px;
+    padding: 14px 0;
+    border-top: 1px solid var(--linea, #41343e);
+    color: var(--suave, #c9bfc5);
+    line-height: 1.6;
+  }
+  .ayuda-windows summary {
+    cursor: pointer;
+    color: var(--texto, #f1eae7);
+  }
+  .ayuda-windows a { color: var(--rosa, #f588aa); }
+</style>
