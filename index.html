@@ -236,6 +236,342 @@
     }
   </style>
 </head>
+  <!doctype html>
+<html lang="es-AR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="Recorré Port Sterling a pie o al volante. Conocé la beta de Grand Theft Chaos I para Windows.">
+  <title>Grand Theft Chaos I — Port Sterling</title>
+  <style>
+    :root {
+      --fondo: #110f14;
+      --panel: #1b1720;
+      --texto: #f8f0ec;
+      --suave: #c5b6c0;
+      --rosa: #ff87ab;
+      --borde: #443441;
+      font-family: "Segoe UI", system-ui, sans-serif;
+      color: var(--texto);
+      background: var(--fondo);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; }
+    h1, h2, h3, p { margin: 0; }
+    p { line-height: 1.65; }
+    a { color: inherit; }
+    a:focus-visible, summary:focus-visible {
+      outline: 2px solid var(--rosa);
+      outline-offset: 5px;
+    }
+
+    .ancho {
+      width: min(1200px, calc(100% - 48px));
+      margin-inline: auto;
+    }
+
+    .portada {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 100svh;
+      isolation: isolate;
+      position: relative;
+      overflow: hidden;
+      background:
+        radial-gradient(ellipse at 84% 68%, #9a3d5b54, transparent 44%),
+        linear-gradient(125deg, #100e14 38%, #211a30);
+    }
+
+    .portada::before {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      inset: 26% 0 0 25%;
+      opacity: .32;
+      background:
+        repeating-linear-gradient(0deg, transparent 0 29px, #ef9cb02c 30px 31px),
+        repeating-linear-gradient(90deg, transparent 0 29px, #ef9cb02c 30px 31px);
+      mask-image: linear-gradient(120deg, transparent 10%, black 65%, transparent);
+      transform: skewY(-13deg);
+      pointer-events: none;
+    }
+
+    .barra {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 26px;
+      padding-block: 26px;
+      border-bottom: 1px solid #ffffff24;
+    }
+
+    .marca {
+      font-size: 1.45rem;
+      font-weight: 900;
+      font-style: italic;
+      letter-spacing: -.05em;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .acento, .marca span { color: var(--rosa); }
+    nav { display: flex; flex-wrap: wrap; gap: 10px clamp(13px, 4vw, 38px); }
+    nav a, .bajar { color: var(--suave); text-decoration: none; }
+    nav a:hover, .bajar:hover { color: var(--rosa); }
+
+    .titular { padding-block: clamp(64px, 12vh, 170px); }
+    .sobrelinea {
+      color: var(--rosa);
+      font-size: .78rem;
+      font-weight: 750;
+      letter-spacing: .17em;
+      text-transform: uppercase;
+    }
+
+    h1, h2, h3 { text-wrap: balance; }
+
+    h1 {
+      margin-top: 20px;
+      font-size: clamp(3rem, 10.8vw, 10rem);
+      line-height: .83;
+      letter-spacing: -.075em;
+      font-weight: 900;
+      text-transform: uppercase;
+    }
+
+    .titular > p:last-child {
+      margin-top: 30px;
+      max-width: 43ch;
+      font-size: clamp(1rem, 2vw, 1.24rem);
+      color: var(--suave);
+    }
+
+    .pie-portada {
+      padding-block: 22px 32px;
+      border-top: 1px solid #ffffff24;
+    }
+
+    .bajar { display: inline-flex; gap: 12px; align-items: center; }
+    .bloque { padding-block: clamp(58px, 10vw, 126px); border-bottom: 1px solid var(--borde); }
+
+    h2 {
+      font-size: clamp(2.35rem, 6.5vw, 5.4rem);
+      line-height: .98;
+      letter-spacing: -.065em;
+    }
+
+    h3 {
+      font-size: clamp(1.3rem, 2.6vw, 2rem);
+      line-height: 1.13;
+      letter-spacing: -.025em;
+    }
+
+    .intro {
+      max-width: 57ch;
+      margin-top: 22px;
+      font-size: clamp(1rem, 1.8vw, 1.2rem);
+      color: var(--suave);
+    }
+
+    .barrios {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-top: 46px;
+    }
+
+    .barrio {
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      min-height: 240px;
+      padding: clamp(20px, 3vw, 32px);
+      border: 1px solid var(--borde);
+      border-radius: 9px;
+      background: linear-gradient(155deg, var(--tinte), var(--panel) 68%);
+    }
+
+    .barrio p { margin-top: 12px; color: var(--suave); }
+
+    .actividades {
+      margin: 42px 0 0;
+      padding: 0;
+    }
+
+    .actividades div {
+      display: grid;
+      grid-template-columns: minmax(160px, .8fr) 1.5fr;
+      gap: 15px 30px;
+      padding-block: 23px;
+      border-top: 1px solid var(--borde);
+    }
+
+    .actividades dt { font-weight: 750; font-size: 1.15rem; }
+    .actividades dd { margin: 0; color: var(--suave); line-height: 1.6; }
+
+    .descarga {
+      padding: clamp(27px, 6vw, 76px);
+      border: 1px solid #714e63;
+      border-radius: 14px;
+      background: radial-gradient(ellipse at top right, #4e283a, transparent 70%), var(--panel);
+    }
+
+    .descargar {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      margin-top: 27px;
+      padding: 15px 24px;
+      border-radius: 7px;
+      background: var(--rosa);
+      color: #25101a;
+      font-weight: 800;
+      text-decoration: none;
+      transition: background-color .18s ease, transform .18s ease;
+    }
+
+    .descargar:hover { background: #ffb4ca; transform: translateY(-2px); }
+    .descargar:active { transform: translateY(1px); }
+    .requisitos { margin-top: 10px; color: var(--suave); font-size: .9rem; }
+
+    details {
+      max-width: 64ch;
+      margin-top: 25px;
+      padding-top: 16px;
+      border-top: 1px solid var(--borde);
+    }
+
+    summary { cursor: pointer; font-weight: 650; }
+    details p { margin-top: 10px; color: var(--suave); }
+    details a { color: var(--rosa); }
+
+    footer {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding-block: 26px;
+      color: var(--suave);
+      font-size: .9rem;
+    }
+
+    @media (max-width: 720px) {
+      .ancho { width: calc(100% - 32px); }
+      .barra { align-items: flex-start; gap: 16px; }
+      nav { justify-content: flex-end; font-size: .86rem; }
+      .barrios, .actividades div { grid-template-columns: 1fr; }
+      .barrio { min-height: 160px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .descargar { transition: none; }
+      .descargar:hover, .descargar:active { transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="portada" id="inicio">
+    <div class="barra ancho">
+      <a href="#inicio" class="marca" aria-label="Inicio de Grand Theft Chaos I">GTC <span>I</span></a>
+      <nav aria-label="Navegación principal">
+        <a href="#ciudad">La ciudad</a>
+        <a href="#juego">Cómo se juega</a>
+        <a href="#beta">Beta para Windows</a>
+      </nav>
+    </div>
+
+    <div class="titular ancho">
+      <p class="sobrelinea">Port Sterling</p>
+      <h1>Grand Theft<br>Chaos <span class="acento">I</span></h1>
+      <p>Salí a pie por el Mercado, agarrá un auto y seguí hasta los muelles. La ciudad se conoce recorriéndola.</p>
+    </div>
+
+    <div class="pie-portada ancho">
+      <a href="#ciudad" class="bajar">Recorré Port Sterling <span aria-hidden="true">↓</span></a>
+    </div>
+  </header>
+
+  <main class="ancho">
+    <section class="bloque" id="ciudad" aria-labelledby="titulo-ciudad">
+      <h2 id="titulo-ciudad">Del Mercado a los muelles</h2>
+      <p class="intro">
+        Port Sterling es una ciudad de mundo abierto. Los comercios y el tráfico se concentran
+        en el centro, y las calles se angostan a medida que se acercan a los barrios residenciales.
+      </p>
+      <div class="barrios">
+        <article class="barrio" style="--tinte: #553240">
+          <h3>Pasaje del Mercado</h3>
+          <p>Banderines entre edificios, puestos en la vereda y vidrieras encendidas sobre el asfalto mojado.</p>
+        </article>
+        <article class="barrio" style="--tinte: #344358">
+          <h3>Puerto</h3>
+          <p>Avenidas abiertas, edificios de vidrio y muelles al este de la ciudad.</p>
+        </article>
+        <article class="barrio" style="--tinte: #454333">
+          <h3>Las villas</h3>
+          <p>Casas bajas, patios con rejas y negocios chicos en calles más angostas.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="bloque" id="juego" aria-labelledby="titulo-juego">
+      <h2 id="titulo-juego">A pie o al volante</h2>
+      <dl class="actividades">
+        <div>
+          <dt>Conducción</dt>
+          <dd>Acelerá, frená y doblá teniendo en cuenta el peso del auto. La suspensión responde a cordones y desniveles.</dd>
+        </div>
+        <div>
+          <dt>Mapa y rutas</dt>
+          <dd>Marcá un destino y seguí la ruta rosa en el minimapa circular, que gira con tu rumbo.</dd>
+        </div>
+        <div>
+          <dt>Modo foto</dt>
+          <dd>Frená donde quieras, mové la cámara y guardá una captura de la ciudad.</dd>
+        </div>
+      </dl>
+    </section>
+
+    <section class="bloque" id="beta" aria-labelledby="titulo-beta">
+      <div class="descarga">
+        <h2 id="titulo-beta">Beta para Windows</h2>
+        <p class="intro">
+          Descargá la aplicación de acceso e ingresá tu código.
+          El ZIP del juego todavía no está habilitado.
+        </p>
+
+        <a class="descargar" href="./GTC-I-Acceso-Beta.exe" download>
+          <span aria-hidden="true">↓</span> Descargar GUI
+        </a>
+        <p class="requisitos">Ejecutable para Windows · Requiere código de beta</p>
+
+        <details>
+          <summary>¿Windows bloqueó la GUI?</summary>
+          <p>
+            El ejecutable de la beta todavía no tiene firma digital. Si Windows
+            impide que se ejecute, mantené activada la protección y esperá la versión firmada.
+          </p>
+          <p>
+            <a href="https://support.microsoft.com/en-us/windows/security/threat-malware-protection/smart-app-control-frequently-asked-questions">
+              Ver la explicación de Microsoft
+            </a>
+          </p>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <footer class="ancho">
+    <span>Grand Theft Chaos I</span>
+    <a href="#inicio">Volver arriba ↑</a>
+  </footer>
+</body>
+</html>
 <body>
   <header class="portada" id="inicio">
     <div class="barra ancho">
